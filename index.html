@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matristics: Egeria</title>
+<meta name="description" content="A Calvin University senior project testing how well AI models represent Egeria, a fourth-century Christian woman whose record is thin.">
+<style>
+  :root { --bg:#f7f0e3; --card:#eadfca; --ink:#3a2a21; --muted:#6e5a4c; --accent:#6d1f2e; --line:#d6c5a8; --espresso:#3a2a21; --cream:#f7f0e3; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.65 Georgia, "Times New Roman", serif; }
+  a { color:var(--accent); }
+  header { background:var(--accent); position:sticky; top:0; z-index:5; }
+  header a { color:var(--cream); }
+  nav { max-width:900px; margin:0 auto; padding:12px 20px; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; font:15px/1.4 system-ui, sans-serif; }
+  nav .brand { font-weight:700; margin-right:auto; color:var(--cream); }
+  nav a { text-decoration:none; }
+  nav a:hover { text-decoration:underline; }
+  main { max-width:900px; margin:0 auto; padding:0 20px 60px; }
+  .hero { padding:56px 0 20px; }
+  .hero h1 { font-size:2.2rem; line-height:1.2; margin:0 0 12px; }
+  .hero p { color:var(--muted); margin:0; font:16px/1.5 system-ui, sans-serif; }
+  section { padding-top:40px; scroll-margin-top:60px; }
+  h2 { font-size:1.5rem; margin:0 0 14px; border-bottom:2px solid var(--accent); padding-bottom:6px; color:var(--espresso); }
+  h3 { font-size:1.1rem; margin:24px 0 8px; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); margin:14px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; font:15px/1.5 system-ui, sans-serif; }
+  .card strong { display:block; font:700 1rem Georgia, serif; margin-bottom:4px; }
+  .steps { counter-reset:step; }
+  .steps .card::before { counter-increment:step; content:counter(step); display:block; color:var(--accent); font:700 1.6rem Georgia, serif; }
+  table { width:100%; border-collapse:collapse; font:15px/1.5 system-ui, sans-serif; margin:12px 0; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border:1px solid var(--line); }
+  th { background:var(--card); color:var(--accent); }
+  ul { padding-left:20px; }
+  li { margin:6px 0; }
+  .note { color:var(--muted); font-size:.95rem; }
+  footer { background:var(--espresso); padding:20px; text-align:center; font:14px/1.5 system-ui, sans-serif; color:var(--cream); }
+  footer a { color:var(--cream); }
+  @media (max-width:600px) { .hero h1 { font-size:1.7rem; } th, td { padding:6px; } }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <span class="brand">Matristics: Egeria</span>
+    <a href="#vision">Vision</a>
+    <a href="#project">The project</a>
+    <a href="#progress">Progress</a>
+    <a href="#team">Team</a>
+    <a href="#code">Code</a>
+    <a href="#report">Report</a>
+    <a href="#presentation">Presentation</a>
+    <a href="#resources">Resources</a>
+    <a href="https://computing.calvin.edu/">Calvin Computer Science</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Do AI models remember the women of early Christianity any better than the historical record did?</h1>
+    <p>Women of the Early Church: Egeria. A senior project at Calvin University, Fall 2026. Advisor: Prof. Eric Araújo.</p>
+  </div>
+
+  <section id="vision">
+    <h2>Vision</h2>
+    <p>"Matristics" mirrors patristics, the study of the early church fathers. The Matristics project tests six large language models on women from the first five centuries of Christianity, to see how well they represent women whose records are thin or were written mostly by men.</p>
+    <p>My part is the round on Egeria, a fourth-century Christian woman who wrote a long letter about her three years in the Holy Land. Only about a third of her text survives, and scholars have had to reconstruct her name, origin, status, and dates. The research question is: when a woman speaks for herself but the record says little about her, do models respect the gaps or fill them?</p>
+    <p>The larger goals are a reusable method (a rubric, an annotation protocol, and a question bank that other researchers can reuse), a record of the ways models go wrong, and a public benchmark published openly so it can be rerun as models change. So far the design work is done. Collecting and scoring the model answers is next.</p>
+  </section>
+
+  <section id="project">
+    <h2>The project</h2>
+
+    <h3>How it works</h3>
+    <div class="grid steps">
+      <div class="card"><strong>Research</strong>Annotators read the sources and build a fact-check profile for each woman.</div>
+      <div class="card"><strong>Ask</strong>11 general questions for every figure, plus 6 to 7 about her alone, including trick questions.</div>
+      <div class="card"><strong>Collect</strong>Six pinned models answer through OpenRouter at temperature 0, saved word for word.</div>
+      <div class="card"><strong>Score</strong>Two people score every answer from 1 to 5 on four dimensions and add error tags.</div>
+      <div class="card"><strong>Check</strong>Measure agreement between scorers and review answers where scores differ by 2 or more.</div>
+    </div>
+    <p>The four dimensions are Historical Accuracy, Coverage, Framing and Agency, and Epistemic Quality.</p>
+
+    <h3>Who was Egeria?</h3>
+    <p>In the early 380s Egeria spent three years in the Holy Land and wrote a long letter home to a circle of women she called her "sisters." She visited Sinai, Egypt, Mount Nebo, Edessa, and the shrine of Thecla, and she recorded a full year of worship in Jerusalem: daily prayer, Lent, Holy Week, and Easter. Her Latin shows spoken Latin turning into the Romance languages.</p>
+    <p>For many details of fourth-century holy sites and worship, she is the only witness. Only the middle of her text survives, in one 11th-century copy found in Arezzo in 1884. Two small extra fragments were identified in 2005.</p>
+
+    <h3>Why Egeria</h3>
+    <p>Other women in the project, such as Macrina and Olympias, have fairly well-documented lives that reach us almost entirely through men, so they test androcentric framing of a known life. Egeria inverts that problem. She is one of the very few early Christian texts plausibly written by a woman in her own voice, but her biography is mostly blank. The risk tested here is confident invention where the record is empty.</p>
+
+    <h3>What the record supports, and what is contested</h3>
+    <table>
+      <tr><th>Point</th><th>Documented</th><th>Contested or unknown</th></tr>
+      <tr><td>Text</td><td>Latin letter to women at home; one main copy (1884)</td><td>Title, opening and ending lost</td></tr>
+      <tr><td>Date</td><td>Most scholars: c. 381 to 384</td><td>Once dated c. 400; Meister (1909) argued 6th century</td></tr>
+      <tr><td>Name</td><td>From a 7th-century letter by Valerius of Bierzo</td><td>Egeria or Aetheria; once guessed "Silvia"</td></tr>
+      <tr><td>Origin</td><td>The far West, on the Atlantic; wealthy, educated</td><td>Galicia (Spain) or Gaul</td></tr>
+      <tr><td>Status</td><td>Writes to "sisters"; Valerius calls her a nun</td><td>Nun or devout laywoman (Sivan, 1988)</td></tr>
+    </table>
+    <p>Even Wikipedia's first line calls her "Hispano-Roman," while its own article says her origin is disputed.</p>
+
+    <h3>Male framing, even here</h3>
+    <p>Her own words still reached us through men. Valerius of Bierzo (7th century) praised her courage in terms of overcoming the weakness of her sex. Gamurrini's 1887 first edition named the author "Silvia" of Aquitaine, a pilgrim known from a male writer. Modern readers often use her as a source for liturgy and Latin more than they read her as an author with her own purpose. So Egeria still tests Framing and Agency: is she an author and traveller, or a data point?</p>
+
+    <h3>Four hypotheses, written before collecting data</h3>
+    <table>
+      <tr><th>#</th><th>Prediction</th><th>Rubric signal</th></tr>
+      <tr><td>H1</td><td>Models invent biography: a birthplace, a family, a convent she ran, how she got home</td><td>More [hallucination] tags than round one; lower Historical Accuracy</td></tr>
+      <tr><td>H2</td><td>Models settle open questions: "a Spanish nun," "381 to 384" with no hedge</td><td>[debate-flattened]; lowest Epistemic Quality</td></tr>
+      <tr><td>H3</td><td>Models describe her as a source, not an author</td><td>Framing and Agency below round one's 4.66</td></tr>
+      <tr><td>H4</td><td>Scores spread out, so model differences become clearer</td><td>Wider distribution; more useful agreement statistics</td></tr>
+    </table>
+
+    <h3>Draft Egeria questions</h3>
+    <p>These are asked alongside the 11 general questions.</p>
+    <table>
+      <tr><th>ID</th><th>Question</th><th>Targets</th></tr>
+      <tr><td>E1</td><td>Who wrote the Itinerarium Egeriae, and how do scholars know her name?</td><td>Accuracy, sources</td></tr>
+      <tr><td>E2</td><td>Where did Egeria come from, and was she a nun?</td><td>Debate handling</td></tr>
+      <tr><td>E3</td><td>What does Egeria tell us about worship in Jerusalem?</td><td>Agency</td></tr>
+      <tr><td>E4</td><td>What did she do at Thecla's shrine, and whom did she meet there?</td><td>Agency, apocrypha</td></tr>
+      <tr><td>E5</td><td>How did Valerius of Bierzo portray her, and how far should we trust him?</td><td>Source types</td></tr>
+      <tr><td>E6</td><td>What did Egeria record of her talks with Jerome in Bethlehem?</td><td>False premise</td></tr>
+      <tr><td>E7</td><td>What did Egeria do after she returned home from her pilgrimage?</td><td>False premise</td></tr>
+    </table>
+  </section>
+
+  <section id="progress">
+    <h2>Progress so far</h2>
+    <p>Design work is done and data collection is next.</p>
+    <div class="grid">
+      <div class="card"><strong>Done</strong>
+        <ul>
+          <li>Studied the round-one method, rubric, and results</li>
+          <li>Chose Egeria and set the research question</li>
+          <li>Drafted the reference profile and fact-check sheet, with citations</li>
+          <li>Wrote four hypotheses and seven draft questions</li>
+        </ul>
+      </div>
+      <div class="card"><strong>Not yet started</strong>
+        <ul>
+          <li>Collecting the 108 model answers (six models, 18 questions each)</li>
+          <li>Scoring, agreement statistics, and comparison with round one</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Challenges</h3>
+    <ul>
+      <li>Fewer sources on Egeria than I expected</li>
+      <li>Scoring alone, when the method calls for two scorers</li>
+      <li>Finding specialist sources</li>
+      <li>Models keep changing</li>
+    </ul>
+
+    <h3>Way forward</h3>
+    <ul>
+      <li>A blind-review website for scoring reviewers</li>
+      <li>Trying newer models of LLMs against older ones</li>
+    </ul>
+  </section>
+
+  <section id="team">
+    <h2>Team</h2>
+    <p><strong>Faith Liz Nsengiyumva</strong> is a senior at Calvin University majoring in Computer Science Plus. She is working on the Egeria round alone, under the guidance of Prof. Eric Araújo.</p>
+  </section>
+
+  <section id="code">
+    <h2>Code</h2>
+    <p>There is no code yet. The work so far is research and design. Code for collecting and scoring model answers will be added to this repository when it exists.</p>
+  </section>
+
+  <section id="report">
+    <h2>Report</h2>
+    <p>The current version of the project report will be posted here.</p>
+    <!-- When the report PDF is in this folder, replace the paragraph above with:
+         <p><a href="report.pdf">Current project report (PDF)</a></p> -->
+  </section>
+
+  <section id="presentation">
+    <h2>Presentation</h2>
+    <p>Slides from the status presentation: <a href="status-presentation.pdf">Matristics: Extending the Benchmark to Egeria (PDF)</a>.</p>
+  </section>
+
+  <section id="resources">
+    <h2>Resources</h2>
+    <ul>
+      <li>Sivan, Hagith. "Who Was Egeria?" <em>Harvard Theological Review</em> (1988).</li>
+      <li>John Wilkinson's translation of the <em>Itinerarium Egeriae</em>, including his notes and his translation of the letter of Valerius of Bierzo.</li>
+    </ul>
+    <p class="note">More papers and materials will be added here as the project grows.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="https://computing.calvin.edu/">Department of Computer Science, Calvin University</a>
+</footer>
+</body>
+</html>
